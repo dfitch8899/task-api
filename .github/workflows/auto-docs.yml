@@ -1,0 +1,30 @@
+name: Auto Docs
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * *'
+permissions:
+  contents: write
+jobs:
+  generate_docs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Run Auto Docs
+        uses: dfitch8899/auto-docs-action@v1
+        with:
+          frontend_repo: org/their-frontend-repo
+          frontend_deploy_key: ${{ secrets.FRONTEND_DEPLOY_KEY }}
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          use_ai_summary: "true"
+          confluence_base_url: ${{ secrets.CONFLUENCE_BASE_URL }}
+          confluence_user_email: ${{ secrets.CONFLUENCE_USER_EMAIL }}
+          confluence_api_token: ${{ secrets.CONFLUENCE_API_TOKEN }}
+          confluence_parent_page_id: ${{ secrets.CONFLUENCE_PARENT_PAGE_ID }}
