@@ -20,7 +20,7 @@ jobs:
       - name: Run Auto Docs
         uses: dfitch8899/auto-docs-action@v1
         with:
-          frontend_repo: org/their-frontend-repo
+          frontend_repo: dfitch8899/flash-front-demo
           frontend_deploy_key: ${{ secrets.FRONTEND_DEPLOY_KEY }}
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           use_ai_summary: "true"
